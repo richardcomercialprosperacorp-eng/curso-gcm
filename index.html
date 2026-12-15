@@ -40,6 +40,9 @@ a{color:inherit}
 .prog .bar{height:12px;background:#0b1a33;border-radius:99px;overflow:hidden}
 .prog .bar i{display:block;height:100%;width:0;background:#ff5a6e;border-radius:99px}
 .prog small{color:#c9d6ea;font-size:14px}
+.tools .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;background:#c8102e;color:#fff;font-weight:700;text-decoration:none}
+.tools button.sec{color:#fff;border-color:#5f7598}
+.tools small{color:#c9d6ea;font-size:14px}
 .weeks{display:grid;gap:6px}
 .wk{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:center;background:#1a335c;border-radius:8px;padding:7px 12px;font-size:15px;color:#e6ecf5;text-decoration:none}
 .wk:hover{background:#24427a}
@@ -150,6 +153,7 @@ footer li{margin:4px 0}
 <div class="kpi"><b id="dTaf">–</b><span>dias até o TAF (17/04)</span></div>
 </div>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><small id="ptxt">Seu progresso no curso</small></div>
+<div class="row tools"><a class="cta" href="#erros">Caderno de erros (<span id="errN">0</span>)</a><button class="sec" id="bkSave" type="button">Salvar backup</button><button class="sec" id="bkLoad" type="button">Restaurar backup</button><input type="file" id="bkFile" accept=".json,application/json" hidden><small id="bkMsg" role="status"></small></div>
 </div>
 <div class="weeks" aria-label="Cronograma semanal até a prova">
 <a class="wk" href="#m1" data-s="2026-12-14"><b>Sem. 1</b><div>Segurança pública na CF e Lei 13.022 <small>14 a 20/12 · Módulo 1</small></div></a>
@@ -244,6 +248,17 @@ footer li{margin:4px 0}
 <a class="mod" href="#m10"><span class="st" data-p="m10"></span><b>10 · Leis de Sapucaia do Sul</b>Roteiro da LC 27/2025, Lei Orgânica e Lei 2.028/1997. Semântica, figuras, argumentação, fonética e falácias<div class="mb"><i data-b="m10"></i></div></a>
 <a class="mod" href="#m11"><span class="st" data-p="m11"></span><b>11 · Revisão e simulado final</b>As pegadinhas de todos os módulos e simulado de 50 questões<div class="mb"><i data-b="m11"></i></div></a>
 </div>
+</div>
+</section>
+
+<section class="band" id="erros">
+<div class="wrap">
+<p class="kick">Revisão</p>
+<h2>Caderno de erros</h2>
+<p>Toda questão que você errar nos exercícios dos módulos entra aqui, misturando todas as matérias. Ela sai do caderno quando você acertar duas vezes seguidas. <span id="errInfo"></span></p>
+<div class="quiz" id="errBox"></div>
+<div class="row"><button class="go">Corrigir</button><button class="sec redo">Atualizar lista</button><span class="err" role="alert"></span></div>
+<div class="out" role="status"></div>
 </div>
 </section>
 
@@ -501,7 +516,7 @@ footer li{margin:4px 0}
 <p class="note">Fui eu que escrevi estas questões a partir do texto oficial das leis e do conteúdo do edital. Elas não são questões de provas anteriores do INQC.</p>
 <div class="quiz" data-m="m1"></div>
 <div class="row"><button class="go">Corrigir</button><button class="sec redo">Refazer</button><span class="err" role="alert"></span></div>
-<div class="out"></div>
+<div class="out" role="status"></div>
 <label class="done"><input type="checkbox" data-k="c4"> Fiz os exercícios e revisei meus erros</label>
 </div>
 </section>
@@ -741,7 +756,7 @@ footer li{margin:4px 0}
 <p class="note">Fui eu que escrevi estas questões a partir do texto oficial das leis e do conteúdo do edital. Elas não são questões de provas anteriores do INQC.</p>
 <div class="quiz" data-m="m2"></div>
 <div class="row"><button class="go">Corrigir</button><button class="sec redo">Refazer</button><span class="err" role="alert"></span></div>
-<div class="out"></div>
+<div class="out" role="status"></div>
 <label class="done"><input type="checkbox" data-k="cex"> Fiz os exercícios e revisei meus erros</label>
 </div>
 </section>
@@ -974,7 +989,7 @@ footer li{margin:4px 0}
 <p class="note">Fui eu que escrevi estas questões a partir do texto oficial das leis e do conteúdo do edital. Elas não são questões de provas anteriores do INQC.</p>
 <div class="quiz" data-m="m3"></div>
 <div class="row"><button class="go">Corrigir</button><button class="sec redo">Refazer</button><span class="err" role="alert"></span></div>
-<div class="out"></div>
+<div class="out" role="status"></div>
 <label class="done"><input type="checkbox" data-k="cex"> Fiz os exercícios e revisei meus erros</label>
 </div>
 </section>
@@ -1186,7 +1201,7 @@ footer li{margin:4px 0}
 <p class="note">Fui eu que escrevi estas questões a partir do texto oficial das leis e do conteúdo do edital. Elas não são questões de provas anteriores do INQC.</p>
 <div class="quiz" data-m="m4"></div>
 <div class="row"><button class="go">Corrigir</button><button class="sec redo">Refazer</button><span class="err" role="alert"></span></div>
-<div class="out"></div>
+<div class="out" role="status"></div>
 <label class="done"><input type="checkbox" data-k="cex"> Fiz os exercícios e revisei meus erros</label>
 </div>
 </section>
@@ -1398,7 +1413,7 @@ footer li{margin:4px 0}
 <p class="note">Fui eu que escrevi estas questões a partir do texto oficial das leis e do conteúdo do edital. Elas não são questões de provas anteriores do INQC.</p>
 <div class="quiz" data-m="m5"></div>
 <div class="row"><button class="go">Corrigir</button><button class="sec redo">Refazer</button><span class="err" role="alert"></span></div>
-<div class="out"></div>
+<div class="out" role="status"></div>
 <label class="done"><input type="checkbox" data-k="cex"> Fiz os exercícios e revisei meus erros</label>
 </div>
 </section>
@@ -1592,7 +1607,7 @@ footer li{margin:4px 0}
 <p class="note">Fui eu que escrevi estas questões a partir do texto oficial das leis e do conteúdo do edital. Elas não são questões de provas anteriores do INQC.</p>
 <div class="quiz" data-m="m6"></div>
 <div class="row"><button class="go">Corrigir</button><button class="sec redo">Refazer</button><span class="err" role="alert"></span></div>
-<div class="out"></div>
+<div class="out" role="status"></div>
 <label class="done"><input type="checkbox" data-k="cex"> Fiz os exercícios e revisei meus erros</label>
 </div>
 </section>
@@ -1782,7 +1797,7 @@ footer li{margin:4px 0}
 <p class="note">Fui eu que escrevi estas questões a partir do texto oficial das leis e do conteúdo do edital. Elas não são questões de provas anteriores do INQC.</p>
 <div class="quiz" data-m="m7"></div>
 <div class="row"><button class="go">Corrigir</button><button class="sec redo">Refazer</button><span class="err" role="alert"></span></div>
-<div class="out"></div>
+<div class="out" role="status"></div>
 <label class="done"><input type="checkbox" data-k="cex"> Fiz os exercícios e revisei meus erros</label>
 </div>
 </section>
@@ -1981,7 +1996,7 @@ footer li{margin:4px 0}
 <p class="note">Fui eu que escrevi estas questões a partir do texto oficial das leis e do conteúdo do edital. Elas não são questões de provas anteriores do INQC.</p>
 <div class="quiz" data-m="m8"></div>
 <div class="row"><button class="go">Corrigir</button><button class="sec redo">Refazer</button><span class="err" role="alert"></span></div>
-<div class="out"></div>
+<div class="out" role="status"></div>
 <label class="done"><input type="checkbox" data-k="cex"> Fiz os exercícios e revisei meus erros</label>
 </div>
 </section>
@@ -2236,7 +2251,7 @@ footer li{margin:4px 0}
 <p class="note">Fui eu que escrevi estas questões a partir do texto oficial das leis e do conteúdo do edital. Elas não são questões de provas anteriores do INQC.</p>
 <div class="quiz" data-m="m9"></div>
 <div class="row"><button class="go">Corrigir</button><button class="sec redo">Refazer</button><span class="err" role="alert"></span></div>
-<div class="out"></div>
+<div class="out" role="status"></div>
 <label class="done"><input type="checkbox" data-k="cex"> Fiz os exercícios e revisei meus erros</label>
 </div>
 </section>
@@ -2467,7 +2482,7 @@ footer li{margin:4px 0}
 <p class="note">Fui eu que escrevi estas questões a partir do texto oficial das leis e do conteúdo do edital. Elas não são questões de provas anteriores do INQC.</p>
 <div class="quiz" data-m="m10"></div>
 <div class="row"><button class="go">Corrigir</button><button class="sec redo">Refazer</button><span class="err" role="alert"></span></div>
-<div class="out"></div>
+<div class="out" role="status"></div>
 <label class="done"><input type="checkbox" data-k="cex"> Fiz os exercícios e revisei meus erros</label>
 </div>
 </section>
@@ -2572,7 +2587,7 @@ footer li{margin:4px 0}
 <p class="note">Fui eu que escrevi estas questões a partir do texto oficial das leis e do conteúdo do edital. Elas não são questões de provas anteriores do INQC.</p>
 <div class="quiz" data-m="m11"></div>
 <div class="row"><button class="go">Corrigir</button><button class="sec redo">Refazer</button><span class="err" role="alert"></span></div>
-<div class="out"></div>
+<div class="out" role="status"></div>
 <label class="done"><input type="checkbox" data-k="cex"> Fiz os exercícios e revisei meus erros</label>
 </div>
 </section>
@@ -2676,6 +2691,66 @@ document.querySelectorAll('.view input[type=checkbox][data-k]').forEach(el=>{
 
 const L='ABCDE';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ALL={};
+if(!st.err||typeof st.err!=='object'||Array.isArray(st.err))st.err={};
+const errN=()=>{
+  const n=Object.keys(st.err).filter(k=>{const p=k.lastIndexOf(':');return ALL[k.slice(0,p)]}).length;
+  document.getElementById('errN').textContent=n;
+  document.getElementById('errInfo').textContent=n?`Você tem ${n} ${n===1?'questão':'questões'} para revisar.`:'Nenhuma questão no caderno agora.';
+};
+// errou: entra (ou volta a zero); acertou: soma 1 e sai depois de 2 acertos seguidos
+const mark=(m,i,ok)=>{const k=m+':'+i;if(!ok)st.err[k]=0;else if(k in st.err&&++st.err[k]>=2)delete st.err[k]};
+const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return `${Math.floor(s/3600)}h${String(Math.floor(s%3600/60)).padStart(2,'0')}min${String(s%60).padStart(2,'0')}s`};
+
+// monta e corrige uma lista de questões [módulo, índice, questão]
+const setup=(sec,box,id,getList,onDone)=>{
+  const err=sec.querySelector('.err'),out=sec.querySelector('.out');
+  let list=[];
+  const draw=()=>{
+    list=getList();
+    box.innerHTML=list.length?list.map(([,,q],n)=>`<div class="q" role="radiogroup" aria-labelledby="${id}t${n}"><p id="${id}t${n}"><span class="n">${n+1}.</span> ${esc(q[0]).replace(/\n/g,'<br>')}</p>${q[1].map((o,j)=>`<label class="op" id="${id}o${n}_${j}"><input type="radio" name="${id}r${n}" value="${j}"><span>${L[j]}) ${esc(o)}</span></label>`).join('')}<div class="exp" id="${id}e${n}"></div></div>`).join(''):'<p>Nenhuma questão para revisar agora. Quando errar uma questão nos exercícios, ela aparece aqui.</p>';
+    out.innerHTML='';err.textContent='';
+  };
+  draw();
+  box.addEventListener('change',()=>{err.textContent=''});
+  sec.querySelector('.redo').addEventListener('click',()=>{draw();box.scrollIntoView({behavior:'smooth'})});
+  sec.querySelector('.go').addEventListener('click',()=>{
+    if(!list.length)return;
+    const a=list.map((_,n)=>{const s=box.querySelector(`input[name="${id}r${n}"]:checked`);return s?+s.value:null});
+    const miss=a.map((v,n)=>v===null?n+1:0).filter(Boolean);
+    if(miss.length){err.textContent='Faltam responder: '+miss.join(', ');return}
+    let hit=0;
+    list.forEach(([m,i,q],n)=>{const ok=a[n]===q[2];if(ok)hit++;mark(m,i,ok);
+      q[1].forEach((_,j)=>{const el=document.getElementById(`${id}o${n}_${j}`);el.classList.remove('ok','bad');if(j===q[2])el.classList.add('ok');else if(j===a[n])el.classList.add('bad')});
+      document.getElementById(id+'e'+n).textContent=(ok?'Acertou. ':'Errou. ')+q[3]});
+    const r=onDone(hit);save();errN();
+    const pct=Math.round(hit/list.length*100);
+    const msg=pct>=80?'Ótimo. Revise só os erros e siga em frente.':pct>=60?'Bom, mas releia as pegadinhas das aulas e refaça em 3 dias.':'Releia as aulas com a lei seca do lado e refaça amanhã.';
+    const nErr=list.length-hit;
+    out.innerHTML=`<div class="res"><div><b>${hit}/${list.length}</b>acertos</div><div><b>${pct}%</b>de aproveitamento</div>${r.card}</div><p>${msg}${r.note}${nErr&&id!=='er'?` ${nErr===1?'A questão errada foi':'As '+nErr+' questões erradas foram'} para o <a href="#erros">caderno de erros</a>.`:''}</p>`;
+    out.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  return draw;
+};
+
+// cronômetro de 3 horas do simulado final; o início fica salvo, então sobrevive a recarregar a página
+const timer=box=>{
+  const LIM=3*3600e3,row=document.createElement('div');
+  row.className='row';
+  row.innerHTML='<button class="sec" type="button">Iniciar cronômetro de 3h</button><span class="timer"></span>';
+  box.before(row);
+  const [tb,tt]=row.children;let tick=null;
+  const paint=()=>{
+    const left=LIM-(Date.now()-st.simT0),late=left<=30*60e3;
+    tt.textContent=left<=0?'Tempo esgotado. Na prova real, o cartão seria recolhido agora.':'Faltam '+fmt(left)+(late?'. Hora de passar as respostas para o cartão!':'');
+    tt.classList.toggle('err',late);
+  };
+  const run=()=>{tb.textContent='Zerar cronômetro';paint();clearInterval(tick);tick=setInterval(paint,1000)};
+  const stop=()=>{clearInterval(tick);delete st.simT0;save();tb.textContent='Iniciar cronômetro de 3h';tt.textContent='';tt.classList.remove('err')};
+  tb.addEventListener('click',()=>{if(st.simT0)stop();else{st.simT0=Date.now();save();run()}});
+  if(st.simT0)run();
+  return stop;
+};
 document.querySelectorAll('.quiz[data-m]').forEach(box=>{
   const m=box.dataset.m;
   let Q=[];
@@ -2691,29 +2766,48 @@ document.querySelectorAll('.quiz[data-m]').forEach(box=>{
       return [q[0],idx.map(j=>o[j]),idx.indexOf(q[2]),q[3]];
     });
   }
-  const sec=box.closest('section'),err=sec.querySelector('.err'),out=sec.querySelector('.out');
-  const draw=()=>{
-    box.innerHTML=Q.map((q,i)=>`<div class="q"><p><span class="n">${i+1}.</span> ${esc(q[0]).replace(/\n/g,'<br>')}</p>${q[1].map((o,j)=>`<label class="op" id="${m}o${i}_${j}"><input type="radio" name="${m}r${i}" id="${m}r${i}_${j}" value="${j}"><span>${L[j]}) ${esc(o)}</span></label>`).join('')}<div class="exp" id="${m}e${i}"></div></div>`).join('');
-    out.innerHTML='';err.textContent='';
-  };
-  draw();
-  box.addEventListener('change',()=>{err.textContent=''});
-  sec.querySelector('.redo').addEventListener('click',()=>{draw();box.scrollIntoView({behavior:'smooth'})});
-  sec.querySelector('.go').addEventListener('click',()=>{
-    const a=Q.map((q,i)=>{const s=box.querySelector(`input[name="${m}r${i}"]:checked`);return s?+s.value:null});
-    const miss=a.map((v,i)=>v===null?i+1:0).filter(Boolean);
-    if(miss.length){err.textContent='Faltam responder: '+miss.join(', ');return}
-    let hit=0;
-    Q.forEach((q,i)=>{const ok=a[i]===q[2];if(ok)hit++;
-      q[1].forEach((_,j)=>{const el=document.getElementById(`${m}o${i}_${j}`);el.classList.remove('ok','bad');if(j===q[2])el.classList.add('ok');else if(j===a[i])el.classList.add('bad')});
-      document.getElementById(m+'e'+i).textContent=(ok?'Acertou. ':'Errou. ')+q[3]});
+  ALL[m]=Q;
+  const sec=box.closest('section');
+  let stopT=null;
+  if(m==='m11')stopT=timer(box);
+  setup(sec,box,m,()=>Q.map((q,i)=>[m,i,q]),hit=>{
     const bk=bestKey(m);
-    if(st[bk]==null||hit>st[bk]){st[bk]=hit;save()}
-    const pct=Math.round(hit/Q.length*100);
-    const msg=pct>=80?'Ótimo. Revise só os erros e siga em frente.':pct>=60?'Bom, mas releia as pegadinhas das aulas e refaça em 3 dias.':'Releia as aulas com a lei seca do lado e refaça amanhã.';
-    out.innerHTML=`<div class="res"><div><b>${hit}/${Q.length}</b>acertos</div><div><b>${pct}%</b>de aproveitamento</div><div><b>${st[bk]}/${Q.length}</b>sua melhor nota</div></div><p>${msg}</p>`;
-    out.scrollIntoView({behavior:'smooth',block:'center'});
+    if(st[bk]==null||hit>st[bk])st[bk]=hit;
+    let extra='';
+    if(stopT&&st.simT0){extra=` Tempo usado: ${fmt(Date.now()-st.simT0)}.`;stopT()}
+    return {card:`<div><b>${st[bk]}/${Q.length}</b>sua melhor nota</div>`,note:extra};
   });
+});
+
+// caderno de erros: junta as questões erradas de todos os módulos
+const es=document.getElementById('erros');
+const drawErr=setup(es,document.getElementById('errBox'),'er',()=>Object.keys(st.err).map(k=>{const p=k.lastIndexOf(':'),m=k.slice(0,p),i=+k.slice(p+1);return [m,i,ALL[m]&&ALL[m][i]]}).filter(x=>x[2]),()=>({card:'',note:' As questões que você acertou duas vezes seguidas já saíram do caderno.'}));
+errN();
+
+// backup do progresso em arquivo
+const bkMsg=t=>{document.getElementById('bkMsg').textContent=t};
+document.getElementById('bkSave').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'}));
+  a.download='curso-gcm-progresso-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  bkMsg('Backup salvo. Guarde o arquivo no Drive, no e-mail ou no WhatsApp.');
+});
+const fi=document.getElementById('bkFile');
+document.getElementById('bkLoad').addEventListener('click',()=>fi.click());
+fi.addEventListener('change',async()=>{
+  const f=fi.files[0];fi.value='';if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!d||typeof d!=='object'||Array.isArray(d))throw 0;
+    // aceita só os tipos que o curso grava: marcações, notas, horário do cronômetro e caderno de erros
+    const n={err:{}};
+    for(const[k,v]of Object.entries(d)){
+      if(k==='err'){if(v&&typeof v==='object'&&!Array.isArray(v))for(const[a,b]of Object.entries(v))if(/^m\d+:\d+$/.test(a)&&Number.isInteger(b))n.err[a]=b}
+      else if(typeof v==='boolean'||Number.isFinite(v))n[k]=v;
+    }
+    st=n;save();location.reload();
+  }catch(e){bkMsg('Esse arquivo não é um backup válido do curso.')}
 });
 
 const route=()=>{
@@ -2722,6 +2816,7 @@ const route=()=>{
   const v=views.find(x=>x.id===id)?id:'inicio';
   views.forEach(x=>{x.hidden=x.id!==v});
   document.querySelectorAll('nav.top a').forEach(a=>a.classList.toggle('on',a.dataset.r===v));
+  if(h==='erros')drawErr();
   const t=h!==v&&document.getElementById(h);
   if(t)t.scrollIntoView();else window.scrollTo(0,0);
 };
